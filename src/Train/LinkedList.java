@@ -10,4 +10,19 @@ class LinkedList {
         size=0 ;
     }
 
+    public int Size(){
+        return size;
+    }
+    public boolean isEmpty(){
+        return Size()==0;
+    }
+
+    public WagonNode first(){
+        return head;
+    }
+    public WagonNode last(){
+        return tail;
+    }
+
+
 }
