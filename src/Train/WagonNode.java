@@ -12,5 +12,20 @@ class WagonNode {
     }
 
 
+    public int getId() {
+        return Id;
+    }
 
+
+    public WagonNode getNext() {
+        return next;
+    }
+
+    public void setNext(WagonNode next) {
+        this.next = next;
+    }
+
+    public int getWeight() {
+        return weight;
+    }
 }
