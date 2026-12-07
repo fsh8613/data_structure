@@ -6,6 +6,7 @@ public class Stack {
     int maxWeight;
     int currentWeight; //حداکثر وزن فعلی واگون ها
 
+    //کانستراکتور
     public Stack(int capacity, int weight){
         if (capacity <= 0 || weight <= 0){throw new IllegalArgumentException("Capacity and weight must be positive");}
         else {
