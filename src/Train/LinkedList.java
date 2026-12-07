@@ -1,27 +1,80 @@
 package Train;
+//ایمپورت
+import javax.swing.*;
+import java.net.SocketOption;
+import java.net.SocketTimeoutException;
+import java.sql.SQLOutput;
 
 class LinkedList {
     private WagonNode head ;
     private WagonNode tail;
     private int size ;
+
+    //کانستراکتور
     public LinkedList(){
         head = null;
         tail = null;
         size=0 ;
     }
-
+//سایز
     public int Size(){
         return size;
     }
+//بررسی خالی بودن
     public boolean isEmpty(){
         return Size()==0;
     }
-
+//اولین نود
     public WagonNode first(){
         return head;
     }
+//اخرین نود
     public WagonNode last(){
         return tail;
+    }
+// افزودن نود به اول لیست
+    public void addFirst(WagonNode w){
+        if(head==null) {
+            head = w ;
+            tail = w ;
+        }
+        else {
+            WagonNode headSaver = head;
+            head = w;
+            head.setNext(headSaver);
+        }
+        size++;
+    }
+
+    //افزودن نود به اخر لیست
+    public void addLast(WagonNode w) {
+        if (head == null) {
+            head = w;
+            tail = w;
+        }
+        else {
+            tail.setNext(w);
+            tail = w;
+        }
+        size++;
+    }
+//خارج کردن نود اول از لیست
+    public WagonNode removeFirst(){
+        if(head==null)throw new IllegalArgumentException("Linked list is empty");
+        else if(head.getNext()!=null) {
+            WagonNode saver = head;
+            head = head.getNext();
+            saver.setNext(null);
+            size--;
+            return saver;
+        }
+        else {
+            WagonNode saver = head;
+            head = null;
+            tail = null ;
+            size--;
+            return saver ;
+        }
     }
 
 
