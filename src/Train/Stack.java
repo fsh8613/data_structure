@@ -1,10 +1,10 @@
 package Train;
 
 public class Stack {
-    LinkedList list;
-    int maxCapacity;
-    int maxWeight;
-    int currentWeight; //حداکثر وزن فعلی واگون ها
+    private LinkedList list;
+    private int maxCapacity;
+    private int maxWeight;
+    private int currentWeight; //حداکثر وزن فعلی واگون ها
 
     // کانستراکتور
     public Stack(int capacity, int weight){
@@ -20,6 +20,13 @@ public class Stack {
     public int getCurrentWeight(){
         return currentWeight;
     }
+    public int getMaxCapacity() {
+        return maxCapacity;
+    }
+
+    public int getMaxWeight() {
+        return maxWeight;
+    }
 
     public boolean canPush(WagonNode node){
         if(node == null)
@@ -28,7 +35,7 @@ public class Stack {
         if(list.Size() >= maxCapacity)
             return false;
 
-        if(currentWeight + node.getWeight() > maxWeight)
+        if(node.getWeight() > maxWeight - currentWeight)
             return false;
 
         return true;
