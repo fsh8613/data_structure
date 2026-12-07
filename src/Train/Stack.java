@@ -6,10 +6,14 @@ public class Stack {
     int maxWeight;
     int currentWeight; //حداکثر وزن فعلی واگون ها
 
-    public void Stack(int capacity, int weight){
-        maxCapacity = capacity;
-        maxWeight = weight;
-        currentWeight=0;
+    public Stack(int capacity, int weight){
+        if (capacity <= 0 || weight <= 0){throw new IllegalArgumentException("Capacity and weight must be positive");}
+        else {
+            maxCapacity = capacity;
+            maxWeight = weight;
+            currentWeight = 0;
+            list = new LinkedList();
+        }
     }
 
     public int getCurrentWeight(){
@@ -23,7 +27,7 @@ public class Stack {
         if(list.Size() >= maxCapacity)
             return false;
 
-        if(currentWeight + node.getWeight() >= maxWeight)
+        if(currentWeight + node.getWeight() > maxWeight)
             return false;
 
         return true;
