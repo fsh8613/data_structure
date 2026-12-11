@@ -75,5 +75,9 @@ public class Stack {
         return list.Size();
     }
 
+    @Override
+    public String toString() {
+        return list.toString();
+    }
 
 }

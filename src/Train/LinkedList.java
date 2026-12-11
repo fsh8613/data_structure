@@ -76,6 +76,23 @@ class LinkedList {
             return saver ;
         }
     }
+    @Override
+    public String toString() {
+        String result = "";
+        WagonNode current = head;
+
+        while (current != null) {
+            result += current.toString();
+
+            if (current.getNext() != null) {
+                result += " -> ";
+            }
+
+            current = current.getNext();
+        }
+
+        return result;
+    }
 
 
 }

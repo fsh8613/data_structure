@@ -34,6 +34,10 @@ public class Queue {
         if(linkedList.isEmpty()){return null;}
         return linkedList.first();
     }
+    @Override
+    public String toString() {
+        return linkedList.toString();
+    }
 
 }
 

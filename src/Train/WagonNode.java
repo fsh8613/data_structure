@@ -28,4 +28,9 @@ class WagonNode {
     public int getWeight() {
         return weight;
     }
+
+    @Override
+    public String toString() {
+        return "[ID: " + Id + ", Weight: " + weight + "]";
+    }
 }

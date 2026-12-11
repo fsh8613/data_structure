@@ -146,6 +146,46 @@ public class Station {
         return;
     }
 
+    public void display() {
+
+        // Input Queue
+        System.out.println("Input Queue: " + inputQueue.toString());
+        System.out.println("Input Queue Size: " + inputQueue.size());
+
+        if (inputQueue.front() != null)
+            System.out.println("Input Queue First: " + inputQueue.front());
+        else
+            System.out.println("Input Queue First: Empty");
+
+
+        // Stack
+        System.out.println("\nStack: " + stack.toString());
+        System.out.println("Stack Size: " + stack.size());
+
+        if (stack.peek() != null)
+            System.out.println("Stack Top: " + stack.peek());
+        else
+            System.out.println("Stack Top: Empty");
+
+        System.out.println("Current Weight: " + stack.getCurrentWeight());
+
+        System.out.println("Remaining Count Capacity: "
+                + (stack.getMaxCapacity() - stack.size()));
+
+        System.out.println("Remaining Weight Capacity: "
+                + (stack.getMaxWeight() - stack.getCurrentWeight()));
+
+
+        // Output Queue
+        System.out.println("\nOutput Queue: " + outputQueue.toString());
+        System.out.println("Output Queue Size: " + outputQueue.size());
+
+        if (outputQueue.front() != null)
+            System.out.println("Output Queue First: " + outputQueue.front());
+        else
+            System.out.println("Output Queue First: Empty");
+
+    }
 
 
 }
