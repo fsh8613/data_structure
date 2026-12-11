@@ -17,7 +17,6 @@ class WagonNode {
         return Id;
     }
 
-
     public WagonNode getNext() {
         return next;
     }
