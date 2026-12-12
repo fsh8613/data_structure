@@ -241,4 +241,17 @@ public class Station {
         return eventLog.toString();
     }
 
+    public boolean exit(){
+        while (inputQueue.front() != null) {
+            inputQueue.dequeue();
+        }
+        while (stack.peek() != null) {
+           stack.pop();
+        }
+        while (outputQueue.front() != null) {
+            outputQueue.dequeue();
+        }
+        return true;
+    }
+
 }
