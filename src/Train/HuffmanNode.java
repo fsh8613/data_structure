@@ -16,8 +16,7 @@ public class HuffmanNode {
     }
 
     //کانستراکتور نود والد
-    public HuffmanNode(int frequency, int order,
-                       HuffmanNode left, HuffmanNode right) {
+    public HuffmanNode(int frequency, int order, HuffmanNode left, HuffmanNode right) {
         this.frequency = frequency;
         this.order = order;
         this.symbol = '\0';

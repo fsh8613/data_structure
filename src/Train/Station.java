@@ -4,7 +4,7 @@ public class Station {
     private Queue inputQueue;
     private Queue outputQueue;
     private Stack stack;
-    private String eventLog;
+    private StringBuilder eventLog;
     private int[] usedIds;
     private int capacity;
     private int idCount ;
@@ -14,8 +14,7 @@ public class Station {
         inputQueue = new Queue();
         outputQueue = new Queue();
         stack = new Stack(m, W);
-
-        eventLog = "";
+        eventLog =  new StringBuilder();
         capacity = 100;
         usedIds = new int[capacity];
         idCount = 0;
@@ -93,9 +92,17 @@ public class Station {
             inputQueue.enqueue(w);
             usedIds[idCount] = id ;
             idCount++;
-            eventLog += "A";
+            eventLog.append('A');
+            return;
         }
-        else eventLog += "F";
+        if (id <= 0)
+            System.out.println("Error: Invalid ID");
+        else if (weight <= 0)
+            System.out.println("Error: Invalid weight");
+        else
+            System.out.println("Error: Duplicate ID");
+
+        eventLog.append('F');
         return;
     }
 
@@ -104,11 +111,20 @@ public class Station {
            WagonNode w = inputQueue.front();
            inputQueue.dequeue();
            stack.push(w);
-           eventLog += "B";
+           eventLog.append('B');
            return;
        }
-       eventLog += "F";
-       return;
+        if (inputQueue.isEmpty())
+            System.out.println("Error: Input queue is empty");
+
+        else if (stack.size() >= stack.getMaxCapacity())
+            System.out.println("Error: Stack is full");
+
+        else
+            System.out.println("Error: Stack weight limit exceeded");
+
+        eventLog.append('F');
+        return;
     }
 
     public  void pop() {
@@ -116,10 +132,11 @@ public class Station {
             WagonNode w = stack.peek();
             stack.pop();
             outputQueue.enqueue(w);
-            eventLog += "C";
+            eventLog.append('C');
             return;
         }
-        eventLog += "F";
+        System.out.println("Error: Stack is empty");
+        eventLog.append('F');
         return;
     }
 
@@ -128,10 +145,11 @@ public class Station {
             WagonNode w = inputQueue.front();
             inputQueue.dequeue();
             outputQueue.enqueue(w);
-            eventLog += "D";
+            eventLog.append('D');
             return;
         }
-        eventLog += "F";
+        System.out.println("Error: input queue is empty");
+        eventLog.append('F');
         return;
 
     }
@@ -139,10 +157,11 @@ public class Station {
     public void dequeue(){
         if(outputQueue.front() != null){
             outputQueue.dequeue();
-            eventLog += "E";
+            eventLog.append('E');
             return;
         }
-        eventLog += "F";
+        System.out.println("Error: output queue is empty");
+        eventLog.append('F');
         return;
     }
 
@@ -186,6 +205,40 @@ public class Station {
             System.out.println("Output Queue First: Empty");
 
     }
+    public void help() {
+        System.out.println("ENQ id weight");
+        System.out.println("  Add a new wagon to the Input Queue.");
 
+        System.out.println("PUSH");
+        System.out.println("  Move the first wagon from Input Queue to Stack.");
+
+        System.out.println("POP");
+        System.out.println("  Move the top wagon from Stack to Output Queue.");
+
+        System.out.println("BYPASS");
+        System.out.println("  Move the first wagon from Input Queue directly to Output Queue.");
+
+        System.out.println("DEQ");
+        System.out.println("  Remove the first wagon from Output Queue.");
+
+        System.out.println("FIND id");
+        System.out.println("  Search for a wagon by its ID.");
+
+        System.out.println("SHOW");
+        System.out.println("  Display the current Station status.");
+
+        System.out.println("COMPRESS");
+        System.out.println("  Compress the event log using Huffman Coding.");
+
+        System.out.println("HELP");
+        System.out.println("  Display this help message.");
+
+        System.out.println("EXIT");
+        System.out.println("  Exit the program.");
+
+    }
+    public String getEventLog() {
+        return eventLog.toString();
+    }
 
 }
