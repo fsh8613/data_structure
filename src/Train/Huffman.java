@@ -2,6 +2,9 @@ package Train;
 import java.util.Arrays;
 
 public class Huffman {
+
+    String[] codes = new String[6];
+
     public int[] countFrequency(String log){
         int[] frequency = new int[6];
         for(int i=0; i<log.length(); i++){
@@ -27,7 +30,6 @@ public class Huffman {
         }
         return Arrays.copyOf(h, count);
     }
-
 
 
     public int findMinIndex(HuffmanNode[] nodes, int size) {
@@ -105,5 +107,124 @@ public class Huffman {
         }
 
         return nodes[0];
+    }
+
+    //هر حرف به باینری تبدیل
+    public void generateCodes(HuffmanNode node, String code, String[] codes){
+        if(node == null)
+            return;
+
+        if(node.isLeaf()){
+            int index = node.getSymbol() - 'A';
+            codes[index] = code.isEmpty() ? "0" : code;
+            return;
+        }
+
+        generateCodes(node.getLeft(), code + "0", codes);
+        generateCodes(node.getRight(), code + "1", codes);
+    }
+
+    //تبدیل لاگ به باینری
+    public String encode(String log, String[] codes) {
+        StringBuilder result = new StringBuilder();
+        for(int i=0; i<log.length(); i++){
+            char c = log.charAt(i);
+            int index = c - 'A';
+            String binaryCode = codes[index];
+            result.append(binaryCode);
+        }
+        return result.toString();
+    }
+
+    //بازگشت باینری به لاگ
+    public String decode(String binary, HuffmanNode root){
+        StringBuilder result = new StringBuilder();
+        if(root == null)
+            return "";
+
+        if(root.isLeaf()) {
+            for(int i=0; i<binary.length(); i++){
+                if(binary.charAt(i) != '0') {
+                    throw new IllegalArgumentException("Invalid binary input");
+                }
+                result.append(root.getSymbol());
+            }
+            return result.toString();
+        }
+
+        HuffmanNode current = root;
+        for (int i = 0; i < binary.length(); i++) {
+            if (binary.charAt(i) != '0' && binary.charAt(i) != '1') {
+                throw new IllegalArgumentException("Invalid binary input");
+            }
+
+            if (binary.charAt(i) == '0') {
+                current = current.getLeft();
+            } else {
+                current = current.getRight();
+            }
+
+            if (current == null) {
+                throw new IllegalArgumentException("Invalid binary input");
+            }
+
+            if (current.isLeaf()) {
+                result.append(current.getSymbol());
+                current = root;
+            }
+        }
+        if (current != root) {
+            throw new IllegalArgumentException("Incomplete binary input");
+        }
+
+        return result.toString();
+    }
+
+    public CompressionResult compress(String log){
+
+        //اگه لاگ نال بود
+        if (log == null) {
+            throw new IllegalArgumentException("Log cannot be null");
+        }
+
+        //چک کردن خالی بودن لاگ
+        if (log.isEmpty()) {
+            return new CompressionResult(
+                    "",
+                    null,
+                    new String[6],
+                    0,
+                    null,
+                    null
+            );
+        }
+
+        int[] frequency = countFrequency(log);
+        HuffmanNode[] nodes = createLeafNodes(frequency);
+        HuffmanNode root = buildTree(nodes);
+        String[] codes = new String[6];
+        generateCodes(root, "", codes);
+        String binary = encode(log, codes);
+
+        //درستی سنجی دیکد و اینکد
+        if (!log.equals(decode(binary, root))) {
+            throw new IllegalStateException("Huffman verification failed");
+        }
+
+        int bitCount = binary.length();
+        int originalBits = 3 * log.length();
+        // ریت فشرده سازی
+        double compressionRatio = (double) bitCount / originalBits;
+        //درصد کاهش حجم
+        double reductionPercentage = (1 - compressionRatio) * 100;
+
+        return new CompressionResult(
+                binary,
+                root,
+                codes,
+                bitCount,
+                compressionRatio,
+                reductionPercentage
+        );
     }
 }
