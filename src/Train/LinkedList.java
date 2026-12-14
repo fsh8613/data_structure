@@ -34,6 +34,9 @@ class LinkedList {
     }
 // افزودن نود به اول لیست
     public void addFirst(WagonNode w){
+        if (w == null || w.getNext() != null) {
+            throw new IllegalArgumentException("Invalid wagon node");
+        }
         if(head==null) {
             head = w ;
             tail = w ;
@@ -48,6 +51,9 @@ class LinkedList {
 
     //افزودن نود به اخر لیست
     public void addLast(WagonNode w) {
+        if (w == null || w.getNext() != null) {
+            throw new IllegalArgumentException("Invalid wagon node");
+        }
         if (head == null) {
             head = w;
             tail = w;
@@ -76,22 +82,26 @@ class LinkedList {
             return saver ;
         }
     }
+
     @Override
     public String toString() {
-        String result = "";
+
+        StringBuilder result = new StringBuilder();
+
         WagonNode current = head;
 
         while (current != null) {
-            result += current.toString();
+
+            result.append(current.toString());
 
             if (current.getNext() != null) {
-                result += " -> ";
+                result.append(" -> ");
             }
 
             current = current.getNext();
         }
 
-        return result;
+        return result.toString();
     }
 
 

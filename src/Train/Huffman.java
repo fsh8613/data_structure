@@ -227,4 +227,21 @@ public class Huffman {
                 reductionPercentage
         );
     }
+
+    public void printTree(HuffmanNode node, String indent, String edge) {
+
+        if (node == null) {
+            return;
+        }
+
+        if (node.isLeaf()) {
+            System.out.println(indent + edge
+                    + node.getSymbol() + ": " + node.getFrequency());
+        } else {
+            System.out.println(indent + edge + node.getFrequency());
+        }
+
+        printTree(node.getLeft(), indent + "    ", "0 -> ");
+        printTree(node.getRight(), indent + "    ", "1 -> ");
+    }
 }

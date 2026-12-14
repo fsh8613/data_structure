@@ -9,6 +9,9 @@ public class Station {
     private int capacity;
     private int idCount ;
 
+
+
+
     //کانستراکتور
     public Station(int m, int W) {
         inputQueue = new Queue();
@@ -252,6 +255,65 @@ public class Station {
             outputQueue.dequeue();
         }
         return true;
+    }
+
+    public void compress() {
+
+        Huffman huffman = new Huffman();
+
+        String log = getEventLog();
+
+        CompressionResult result = huffman.compress(log);
+
+        System.out.println("Original Log: " + log);
+
+        System.out.println("Huffman Tree:");
+
+        if (result.getRoot() == null) {
+            System.out.println("Empty Tree");
+        } else {
+            huffman.printTree(result.getRoot(), "", "");
+        }
+
+        System.out.println("Huffman Codes:");
+
+        String[] codes = result.getCodes();
+
+        for (int i = 0; i < codes.length; i++) {
+            if (codes[i] != null) {
+                System.out.println((char) ('A' + i) + ": " + codes[i]);
+            }
+        }
+
+
+        System.out.println("Encoded Log: " + result.getBinary());
+
+        String decoded = huffman.decode(result.getBinary(), result.getRoot());
+
+        System.out.println("Decoded Log: " + decoded);
+
+
+        System.out.println("Verification: " + log.equals(decoded));
+
+
+        System.out.println("Original Bits: " + (3L * log.length()));
+        System.out.println("Compressed Bits: " + result.getBitCount());
+
+        if (result.getCompressionRatio() == null) {
+            System.out.println("Compression Ratio: N/A");
+            System.out.println("Reduction Percentage: N/A");
+        } else {
+            System.out.println("Compression Ratio: "
+                    + result.getCompressionRatio());
+
+            System.out.println("Reduction Percentage: "
+                    + result.getReductionPercentage() + "%");
+        }
+    }
+
+
+    public void recordFailure() {
+        eventLog.append('F');
     }
 
 }
