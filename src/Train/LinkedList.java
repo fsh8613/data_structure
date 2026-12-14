@@ -11,28 +11,39 @@ class LinkedList {
     private int size ;
 
     //کانستراکتور
+    // Time Complexity: O(1)
     public LinkedList(){
         head = null;
         tail = null;
         size=0 ;
     }
+
 //سایز
+// Time Complexity: O(1)
     public int Size(){
         return size;
     }
+
 //بررسی خالی بودن
+// Time Complexity: O(1)
     public boolean isEmpty(){
         return Size()==0;
     }
+
 //اولین نود
+// Time Complexity: O(1)
     public WagonNode first(){
         return head;
     }
+
 //اخرین نود
+// Time Complexity: O(1)
     public WagonNode last(){
         return tail;
     }
+
 // افزودن نود به اول لیست
+// Time Complexity: O(1)
     public void addFirst(WagonNode w){
         if (w == null || w.getNext() != null) {
             throw new IllegalArgumentException("Invalid wagon node");
@@ -50,6 +61,7 @@ class LinkedList {
     }
 
     //افزودن نود به اخر لیست
+    // Time Complexity: O(1)
     public void addLast(WagonNode w) {
         if (w == null || w.getNext() != null) {
             throw new IllegalArgumentException("Invalid wagon node");
@@ -64,7 +76,9 @@ class LinkedList {
         }
         size++;
     }
+
 //خارج کردن نود اول از لیست
+//Time Complexity: O(1)
     public WagonNode removeFirst(){
         if(head==null)throw new IllegalArgumentException("Linked list is empty");
         else if(head.getNext()!=null) {
@@ -83,6 +97,7 @@ class LinkedList {
         }
     }
 
+    // Time Complexity: O(n)
     @Override
     public String toString() {
 

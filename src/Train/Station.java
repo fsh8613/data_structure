@@ -13,6 +13,7 @@ public class Station {
 
 
     //کانستراکتور
+    // Time Complexity: O(1)
     public Station(int m, int W) {
         inputQueue = new Queue();
         outputQueue = new Queue();
@@ -23,6 +24,7 @@ public class Station {
         idCount = 0;
     }
 
+    // Time Complexity: O(n) , n = number of current wagons
     public boolean find(int id) {
 //چک کردن صف ورودی
         WagonNode current = inputQueue.front();
@@ -70,6 +72,7 @@ public class Station {
         return false;
     }
 
+    // Time Complexity: O(n) ,  n = number of registered IDs
     public boolean isUsedId(int id) {
        for(int i = 0; i < idCount; i++){
            if(usedIds[i]==id){
@@ -80,7 +83,7 @@ public class Station {
     }
 
 
-
+    // Amortized Time Complexity: O(n) , n = number of registered IDs
     public void enqueue(int id , int weight){
         if( weight>0 && id>0  && !isUsedId(id) ){
             if(idCount == capacity){
@@ -109,6 +112,8 @@ public class Station {
         return;
     }
 
+
+    // Amortized Time Complexity: O(1)
     public  void push(){
        if(inputQueue.front() != null && stack.canPush(inputQueue.front()) ) {
            WagonNode w = inputQueue.front();
@@ -130,6 +135,7 @@ public class Station {
         return;
     }
 
+    //Amortized Time Complexity: O(1)
     public  void pop() {
         if (stack.peek() != null) {
             WagonNode w = stack.peek();
@@ -142,7 +148,7 @@ public class Station {
         eventLog.append('F');
         return;
     }
-
+    // Amortized Time Complexity: O(1)
     public void bypass(){
         if(inputQueue.front() != null){
             WagonNode w = inputQueue.front();
@@ -157,6 +163,7 @@ public class Station {
 
     }
 
+    // Amortized Time Complexity: O(1)
     public void dequeue(){
         if(outputQueue.front() != null){
             outputQueue.dequeue();
@@ -168,8 +175,8 @@ public class Station {
         return;
     }
 
+    // Time Complexity: O(n) , n = total number of wagons in the station
     public void display() {
-
         // Input Queue
         System.out.println("Input Queue: " + inputQueue.toString());
         System.out.println("Input Queue Size: " + inputQueue.size());
@@ -208,6 +215,8 @@ public class Station {
             System.out.println("Output Queue First: Empty");
 
     }
+
+    // Time Complexity: O(1)
     public void help() {
         System.out.println("ENQ id weight");
         System.out.println("  Add a new wagon to the Input Queue.");
@@ -240,10 +249,12 @@ public class Station {
         System.out.println("  Exit the program.");
 
     }
+    // Time Complexity: O(n) , n = length of event log
     public String getEventLog() {
         return eventLog.toString();
     }
 
+    // Time Complexity: O(n) , n = total number of wagons in the station
     public boolean exit(){
         while (inputQueue.front() != null) {
             inputQueue.dequeue();
@@ -256,7 +267,7 @@ public class Station {
         }
         return true;
     }
-
+    // Time Complexity: O(n) , n = length of event log
     public void compress() {
 
         Huffman huffman = new Huffman();
@@ -311,7 +322,7 @@ public class Station {
         }
     }
 
-
+    // Amortized Time Complexity: O(1)
     public void recordFailure() {
         eventLog.append('F');
     }
