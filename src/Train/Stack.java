@@ -28,6 +28,7 @@ public class Stack {
         return maxWeight;
     }
 
+    //Time Complexity: O(1)
     public boolean canPush(WagonNode node){
         if(node == null)
             return false;
@@ -41,6 +42,7 @@ public class Stack {
         return true;
     }
 
+    //Time Complexity: O(1)
     public boolean push(WagonNode node){
         if(!canPush(node))
             return false;
@@ -50,6 +52,7 @@ public class Stack {
         return true;
     }
 
+    //Time Complexity: O(1)
     public WagonNode pop(){
         if(list.isEmpty())
             return null;
@@ -60,6 +63,7 @@ public class Stack {
         return node;
     }
 
+    //Time Complexity: O(1)
     public WagonNode peek(){
         if(list.isEmpty())
             return null;
@@ -67,14 +71,17 @@ public class Stack {
         return list.first();
     }
 
+    //Time Complexity: O(1)
     public boolean isEmpty(){
         return list.isEmpty();
     }
 
+    //Time Complexity: O(1)
     public int size(){
         return list.Size();
     }
 
+    //Time Complexity: O(n) , n: Nomber of corrent wagon in the stack
     @Override
     public String toString() {
         return list.toString();

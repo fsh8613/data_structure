@@ -5,6 +5,7 @@ public class Huffman {
 
     String[] codes = new String[6];
 
+    //Time Complexity: O(n) , n: number of character in the event log
     public int[] countFrequency(String log){
         int[] frequency = new int[6];
         for(int i=0; i<log.length(); i++){
@@ -18,6 +19,7 @@ public class Huffman {
         return frequency;
     }
 
+    //Time Complexity: O(1)
     public HuffmanNode[] createLeafNodes(int[] frequency){
         HuffmanNode[] h = new HuffmanNode[6];
         int count = 0;
@@ -31,7 +33,7 @@ public class Huffman {
         return Arrays.copyOf(h, count);
     }
 
-
+    //Time Complexity: O(n) , n: number of valid nodes in the array
     public int findMinIndex(HuffmanNode[] nodes, int size) {
         if (size == 0) {
             return -1;
@@ -52,6 +54,7 @@ public class Huffman {
         return minIndex;
     }
 
+    //Time Complexity: O(n) , n: number of valid nodes in the array
     public HuffmanNode removeMin(HuffmanNode[] nodes, int size) {
 
         if (size == 0) {
@@ -71,6 +74,7 @@ public class Huffman {
         return min;
     }
 
+    //Time Complexity: O(n^2) , n: number of initial huffman nodes
     public HuffmanNode buildTree(HuffmanNode[] nodes) {
 
         int size = nodes.length;
@@ -110,6 +114,7 @@ public class Huffman {
     }
 
     //هر حرف به باینری تبدیل
+    //Time Complexity: O(n^2) , n: Number of nodes in the Huffman Tree
     public void generateCodes(HuffmanNode node, String code, String[] codes){
         if(node == null)
             return;
@@ -125,22 +130,44 @@ public class Huffman {
     }
 
     //تبدیل لاگ به باینری
-    public String encode(String log, String[] codes) {
+    //Time Complexity: O(n) , n: Number of characters in the input log.
+    public String encode(String log, String[] codes){
+        if (log == null || codes == null || codes.length < 6) {
+            throw new IllegalArgumentException("Invalid input");
+        }
+
         StringBuilder result = new StringBuilder();
         for(int i=0; i<log.length(); i++){
             char c = log.charAt(i);
             int index = c - 'A';
+            if(c < 'A' || c > 'F') {
+                throw new IllegalArgumentException("Invalid event symbol");
+            }
+
             String binaryCode = codes[index];
+            if(codes[index] == null){
+                throw new IllegalArgumentException("Code not found");
+            }
+
             result.append(binaryCode);
         }
         return result.toString();
     }
 
     //بازگشت باینری به لاگ
+    //Time Complexity: O(n) , n: Number of bits in the binary input.
     public String decode(String binary, HuffmanNode root){
         StringBuilder result = new StringBuilder();
-        if(root == null)
-            return "";
+        if(binary == null) {
+            throw new IllegalArgumentException("Binary input cannot be null");
+        }
+
+        if(root == null) {
+            if(binary.isEmpty()) {
+                return "";
+            }
+            throw new IllegalArgumentException("Cannot decode without Huffman tree");
+        }
 
         if(root.isLeaf()) {
             for(int i=0; i<binary.length(); i++){
@@ -153,42 +180,43 @@ public class Huffman {
         }
 
         HuffmanNode current = root;
-        for (int i = 0; i < binary.length(); i++) {
-            if (binary.charAt(i) != '0' && binary.charAt(i) != '1') {
+        for(int i = 0; i < binary.length(); i++) {
+            if(binary.charAt(i) != '0' && binary.charAt(i) != '1') {
                 throw new IllegalArgumentException("Invalid binary input");
             }
 
-            if (binary.charAt(i) == '0') {
+            if(binary.charAt(i) == '0') {
                 current = current.getLeft();
-            } else {
+            }else{
                 current = current.getRight();
             }
 
-            if (current == null) {
+            if(current == null) {
                 throw new IllegalArgumentException("Invalid binary input");
             }
 
-            if (current.isLeaf()) {
+            if(current.isLeaf()) {
                 result.append(current.getSymbol());
                 current = root;
             }
         }
-        if (current != root) {
+        if(current != root) {
             throw new IllegalArgumentException("Incomplete binary input");
         }
 
         return result.toString();
     }
 
+    //Time Complexity: O(n) , n: Number of characters in the input log.
     public CompressionResult compress(String log){
 
         //اگه لاگ نال بود
-        if (log == null) {
+        if(log == null){
             throw new IllegalArgumentException("Log cannot be null");
         }
 
         //چک کردن خالی بودن لاگ
-        if (log.isEmpty()) {
+        if(log.isEmpty()){
             return new CompressionResult(
                     "",
                     null,
@@ -212,7 +240,7 @@ public class Huffman {
         }
 
         int bitCount = binary.length();
-        int originalBits = 3 * log.length();
+        long originalBits = 3L * log.length();
         // ریت فشرده سازی
         double compressionRatio = (double) bitCount / originalBits;
         //درصد کاهش حجم
@@ -228,6 +256,7 @@ public class Huffman {
         );
     }
 
+    //Time Complexity: O(n²) , n: Number of nodes in the Huffman Tree.
     public void printTree(HuffmanNode node, String indent, String edge) {
 
         if (node == null) {

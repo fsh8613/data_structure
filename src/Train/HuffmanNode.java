@@ -25,6 +25,7 @@ public class HuffmanNode {
     }
 
     //برگه یا نه
+    //Time Complexity: O(1)
     public boolean isLeaf(){
         return left == null && right == null;
     }
