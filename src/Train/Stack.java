@@ -7,6 +7,7 @@ public class Stack {
     private int currentWeight; //حداکثر وزن فعلی واگون ها
 
     // کانستراکتور
+    // Time Complexity: O(1)
     public Stack(int capacity, int weight){
         if (capacity <= 0 || weight <= 0){throw new IllegalArgumentException("Capacity and weight must be positive");}
         else {
@@ -16,14 +17,17 @@ public class Stack {
             list = new LinkedList();
         }
     }
-
+    // Time Complexity: O(1)
     public int getCurrentWeight(){
         return currentWeight;
     }
+
+    // Time Complexity: O(1)
     public int getMaxCapacity() {
         return maxCapacity;
     }
 
+    // Time Complexity: O(1)
     public int getMaxWeight() {
         return maxWeight;
     }
@@ -81,7 +85,7 @@ public class Stack {
         return list.Size();
     }
 
-    //Time Complexity: O(n) , n: Nomber of corrent wagon in the stack
+    //Time Complexity: O(n) , n: Number of current wagon in the stack
     @Override
     public String toString() {
         return list.toString();

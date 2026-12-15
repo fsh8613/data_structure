@@ -9,6 +9,7 @@ public class HuffmanNode {
     private int order; //ترتیب ساخته شدن نود برای مدیریت فراوانی یکسان
 
     //کانستراکتور نود برگ
+    //Time Complexity: O(1)
     public HuffmanNode(int frequency, char symbol, int order){
         this.frequency = frequency;
         this.symbol = symbol;
@@ -16,6 +17,7 @@ public class HuffmanNode {
     }
 
     //کانستراکتور نود والد
+    //Time Complexity: O(1)
     public HuffmanNode(int frequency, int order, HuffmanNode left, HuffmanNode right) {
         this.frequency = frequency;
         this.order = order;
@@ -31,22 +33,25 @@ public class HuffmanNode {
     }
 
     //گتر
+    //Time Complexity: O(1)
     public char getSymbol() {
         return symbol;
     }
 
+    //Time Complexity: O(1)
     public HuffmanNode getLeft() {
         return left;
     }
 
+    //Time Complexity: O(1)
     public HuffmanNode getRight() {
         return right;
     }
-
+    //Time Complexity: O(1)
     public int getOrder() {
         return order;
     }
-
+    //Time Complexity: O(1)
     public int getFrequency() {
         return frequency;
     }
