@@ -1,4 +1,5 @@
 import Train.Station;
+import Train.TUI;
 
 import java.util.Scanner;
 
@@ -20,7 +21,7 @@ public class Main {
                         }
 
                         if (!scanner.hasNextInt()) {
-                                System.out.println("Invalid input! Please enter an integer.");
+                                TUI.YellowColor("Invalid input! Please enter an integer.");
                                 scanner.next();
                                 continue;
                         }
@@ -32,14 +33,15 @@ public class Main {
                         }
 
                         if (!scanner.hasNextInt()) {
-                                System.out.println("Invalid input! Please enter an integer.");
+                                TUI.YellowColor("Invalid input! Please enter an integer.");
                                 scanner.next();
                                 continue;
                         }
                         W = scanner.nextInt();
                         if(m <= 0 || W <= 0) {
-                                System.out.println("Invalid capacity! Both values must be positive.");
-                        }else{
+                                TUI.YellowColor("Invalid capacity! Both values must be positive.");
+                        }
+                        else{
                                 valid = true;
                         }
                 }
@@ -65,7 +67,7 @@ public class Main {
 
                                 case "ENQ":
                                         if (parts.length != 3) {
-                                                System.out.println("Invalid ENQ command!");
+                                                TUI.YellowColor("Invalid ENQ command!");
                                                 station.recordFailure();
                                                 break;
                                         }
@@ -76,7 +78,7 @@ public class Main {
                                                 station.enqueue(id, weight);
 
                                         } catch (NumberFormatException e) {
-                                                System.out.println("ID and weight must be integers!");
+                                                TUI.YellowColor("ID and weight must be integers!");
                                                 station.recordFailure();
                                         }
                                         break;
@@ -84,7 +86,7 @@ public class Main {
 
                                 case "PUSH":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid PUSH command!");
+                                                TUI.YellowColor("Invalid PUSH command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.push();
@@ -94,7 +96,7 @@ public class Main {
 
                                 case "POP":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid POP command!");
+                                                TUI.YellowColor("Invalid POP command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.pop();
@@ -104,7 +106,7 @@ public class Main {
 
                                 case "BYPASS":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid BYPASS command!");
+                                                TUI.YellowColor("Invalid BYPASS command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.bypass();
@@ -114,7 +116,7 @@ public class Main {
 
                                 case "DEQ":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid DEQ command!");
+                                                TUI.YellowColor("Invalid DEQ command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.dequeue();
@@ -124,7 +126,7 @@ public class Main {
 
                                 case "FIND":
                                         if (parts.length != 2) {
-                                                System.out.println("Invalid FIND command!");
+                                                TUI.YellowColor("Invalid FIND command!");
                                                 station.recordFailure();
                                                 break;
                                         }
@@ -133,7 +135,7 @@ public class Main {
                                                 station.find(id);
 
                                         } catch (NumberFormatException e) {
-                                                System.out.println("ID must be integers!");
+                                                TUI.YellowColor("ID must be integers!");
                                                 station.recordFailure();
                                         }
                                         break;
@@ -141,7 +143,7 @@ public class Main {
 
                                 case "SHOW":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid SHOW command!");
+                                                TUI.YellowColor("Invalid SHOW command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.display();
@@ -151,7 +153,7 @@ public class Main {
 
                                 case "COMPRESS":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid COMPRESS command!");
+                                                TUI.YellowColor("Invalid COMPRESS command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.compress();
@@ -160,7 +162,7 @@ public class Main {
 
                                 case "HELP":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid HELP command!");
+                                                TUI.YellowColor("Invalid HELP command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.help();
@@ -170,7 +172,7 @@ public class Main {
 
                                 case "EXIT":
                                         if (parts.length != 1) {
-                                                System.out.println("Invalid EXIT command!");
+                                                TUI.YellowColor("Invalid EXIT command!");
                                                 station.recordFailure();
                                         } else {
                                                 station.exit();
@@ -179,7 +181,7 @@ public class Main {
 
 
                                 default:
-                                        System.out.println("Unknown command!");
+                                        TUI.YellowColor("Unknown command!");
                                         station.recordFailure();
                                         break;
                         }

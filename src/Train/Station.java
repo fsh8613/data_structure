@@ -32,7 +32,7 @@ public class Station {
 
         while (current != null) {
             if (current.getId() == id) {
-                System.out.println("Found in Input Queue");
+               TUI.GreenColor("Found in Input Queue");
                 System.out.println("Position: " + index);
                 System.out.println("Weight: " + current.getWeight());
                 return true;
@@ -47,7 +47,7 @@ public class Station {
 
         while (current != null) {
             if (current.getId() == id) {
-                System.out.println("Found in Stack");
+                TUI.GreenColor("Found in Stack");
                 System.out.println("Position: " + index);
                 System.out.println("Weight: " + current.getWeight());
                 return true;
@@ -60,7 +60,7 @@ public class Station {
         index = 1;
         while (current != null) {
             if (current.getId() == id) {
-                System.out.println("Found in Output Queue");
+               TUI.GreenColor("Found in Output Queue");
                  System.out.println("Position: " + index);
                 System.out.println("Weight: " + current.getWeight());
                 return true;
@@ -68,7 +68,7 @@ public class Station {
             current = current.getNext();
             index++;
         }
-        System.out.println("Wagon not found!");
+        TUI.YellowColor("Wagon not found!");
         return false;
     }
 
@@ -102,11 +102,11 @@ public class Station {
             return;
         }
         if (id <= 0)
-            System.out.println("Error: Invalid ID");
+            TUI.RedColor("Error: Invalid ID");
         else if (weight <= 0)
-            System.out.println("Error: Invalid weight");
+            TUI.RedColor("Error: Invalid weight");
         else
-            System.out.println("Error: Duplicate ID");
+            TUI.RedColor("Error: Duplicate ID");
 
         eventLog.append('F');
         return;
@@ -123,13 +123,13 @@ public class Station {
            return;
        }
         if (inputQueue.isEmpty())
-            System.out.println("Error: Input queue is empty");
+            TUI.RedColor("Error: Input queue is empty");
 
         else if (stack.size() >= stack.getMaxCapacity())
-            System.out.println("Error: Stack is full");
+            TUI.RedColor("Error: Stack is full");
 
         else
-            System.out.println("Error: Stack weight limit exceeded");
+            TUI.RedColor("Error: Stack weight limit exceeded");
 
         eventLog.append('F');
         return;
@@ -144,7 +144,7 @@ public class Station {
             eventLog.append('C');
             return;
         }
-        System.out.println("Error: Stack is empty");
+        TUI.RedColor("Error: Stack is empty");
         eventLog.append('F');
         return;
     }
@@ -157,7 +157,7 @@ public class Station {
             eventLog.append('D');
             return;
         }
-        System.out.println("Error: input queue is empty");
+        TUI.RedColor("Error: input queue is empty");
         eventLog.append('F');
         return;
 
@@ -170,7 +170,7 @@ public class Station {
             eventLog.append('E');
             return;
         }
-        System.out.println("Error: output queue is empty");
+        TUI.RedColor("Error: output queue is empty");
         eventLog.append('F');
         return;
     }
@@ -178,23 +178,30 @@ public class Station {
     // Time Complexity: O(n) , n = total number of wagons in the station
     public void display() {
         // Input Queue
-        System.out.println("Input Queue: " + inputQueue.toString());
+        System.out.print("Input Queue: ");
+        TUI.CyanColor(inputQueue.toString());
         System.out.println("Input Queue Size: " + inputQueue.size());
 
-        if (inputQueue.front() != null)
-            System.out.println("Input Queue First: " + inputQueue.front());
+        if (inputQueue.front() != null) {
+            System.out.print("Input Queue First: ");
+            TUI.CyanColor(inputQueue.front().toString());
+        }
         else
-            System.out.println("Input Queue First: Empty");
+            TUI.YellowColor("Input Queue First: Empty");
 
 
         // Stack
-        System.out.println("\nStack: " + stack.toString());
+        System.out.print("\nStack: " );
+        TUI.CyanColor(stack.toString());
         System.out.println("Stack Size: " + stack.size());
 
-        if (stack.peek() != null)
-            System.out.println("Stack Top: " + stack.peek());
+        if (stack.peek() != null) {
+            System.out.print("Stack Top: ");
+            TUI.CyanColor(stack.peek().toString());
+        }
+
         else
-            System.out.println("Stack Top: Empty");
+            TUI.YellowColor("Stack Top: Empty");
 
         System.out.println("Current Weight: " + stack.getCurrentWeight());
 
@@ -206,13 +213,16 @@ public class Station {
 
 
         // Output Queue
-        System.out.println("\nOutput Queue: " + outputQueue.toString());
+        System.out.print("\nOutput Queue: " );
+        TUI.CyanColor(outputQueue.toString());
         System.out.println("Output Queue Size: " + outputQueue.size());
 
-        if (outputQueue.front() != null)
-            System.out.println("Output Queue First: " + outputQueue.front());
+        if (outputQueue.front() != null) {
+            System.out.print("Output Queue First: ");
+            TUI.CyanColor(outputQueue.front().toString());
+        }
         else
-            System.out.println("Output Queue First: Empty");
+            TUI.YellowColor("Output Queue First: Empty");
 
     }
 
@@ -281,7 +291,7 @@ public class Station {
         System.out.println("Huffman Tree:");
 
         if (result.getRoot() == null) {
-            System.out.println("Empty Tree");
+            TUI.YellowColor("Empty Tree");
         } else {
             huffman.printTree(result.getRoot(), "", "");
         }

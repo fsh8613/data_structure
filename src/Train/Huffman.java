@@ -104,8 +104,8 @@ public class Huffman {
             nodes[size] = parent;
             size++;
 
-            System.out.println("Left: " + left.getFrequency() + " | Order: " + left.getOrder());
-            System.out.println("Right: " + right.getFrequency() + " | Order: " + right.getOrder());
+            TUI.CyanColor("Left: " + left.getFrequency() + " | Order: " + left.getOrder());
+            TUI.CyanColor("Right: " + right.getFrequency() + " | Order: " + right.getOrder());
             System.out.println("Total Frequency: " + totalFrequency);
             System.out.println("Remaining Trees: " + size);
         }
@@ -264,10 +264,10 @@ public class Huffman {
         }
 
         if (node.isLeaf()) {
-            System.out.println(indent + edge
+            TUI.CyanColor(indent + edge
                     + node.getSymbol() + ": " + node.getFrequency());
         } else {
-            System.out.println(indent + edge + node.getFrequency());
+            TUI.CyanColor(indent + edge + node.getFrequency());
         }
 
         printTree(node.getLeft(), indent + "    ", "0 -> ");
