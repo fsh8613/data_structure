@@ -45,6 +45,8 @@ public class Main {
                 }
 
                 Station station = new Station(m, W);
+                System.out.println("\nAvailable Commands:");
+                station.help();
                 if (scanner.hasNextLine()) {
                         scanner.nextLine();
                 }
