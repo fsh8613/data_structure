@@ -109,11 +109,11 @@ The exact colors depend on terminal support and configuration.
 
 ### Station Status
 
-![Station Status](screenshots/photo_2026-12-16_19-39-00.jpg)
+![Station Status](screenshots/Station_Status.jpg)
 
 ### Huffman Compression
 
-![Huffman Compression](screenshots/photo_2026-12-16_19-39-05.jpg)
+![Huffman Compression](screenshots/Huffman_Compression.jpg)
 
 ## Contributors
 
