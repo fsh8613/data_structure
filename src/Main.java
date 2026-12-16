@@ -54,9 +54,16 @@ public class Main {
                 }
                 String command = "";
 
-                while (scanner.hasNextLine()) {
+                while (true) {
                         System.out.print("Enter command: ");
+                        System.out.flush();
+
+                        if (!scanner.hasNextLine()) {
+                                break;
+                        }
+
                         command = scanner.nextLine().trim();
+
                         if (command.isEmpty()) {
                                 continue;
                         }
